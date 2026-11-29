@@ -11,7 +11,7 @@ from _common import ask_yes, banner, fail, finish, get_port, heading, info, ok, 
 from _rig import connect, move_accel, move_pos, rad
 
 LEVELS = [30, 60, 90, 120, 150]   # rad/s²；150 是策略會用到的上限
-AMPLITUDE_DEG = 45                 # 每級在 ±45° 之間來回
+AMPLITUDE_DEG = 30                 # 每級在 ±30° 之間來回；加速度大時會多衝約 10°，45° 會打到後面的接線
 CYCLES = 4
 
 
