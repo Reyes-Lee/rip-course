@@ -6,7 +6,7 @@ import sys
 import time
 from contextlib import contextmanager
 
-from _common import POLICY, fail, finish, info, warn
+from _common import POLICY, fail, finish, info
 
 sys.path.insert(0, str(POLICY))
 from lowlevel_client import LowLevelClient  # noqa: E402  作者的 serial 用戶端
@@ -22,17 +22,14 @@ def connect(port: str):
         cli.zero_motor()
         cli.tare_pendulum()
         raw_get_state = cli.get_state
-        drops = 0
 
         def get_state_retry():
-            # 序列埠偶爾掉一個位元組（馬達通電的雜訊），韌體就不會回這一筆。等韌體 5 ms 的讀取逾時過去，再要一次。
-            nonlocal drops
+            # 序列埠偶爾掉一個位元組，韌體就不會回這一筆。等韌體 5 ms 的讀取逾時過去，再要一次。
             try:
                 return raw_get_state()
             except RuntimeError as e:
                 if not str(e).startswith("get_state:"):
                     raise
-                drops += 1
                 time.sleep(0.02)
                 cli.ser.reset_input_buffer()
                 return raw_get_state()
@@ -45,7 +42,6 @@ def connect(port: str):
         except RuntimeError as e:
             if not str(e).startswith("get_state:"):
                 raise
-            drops = 0                              # 下面會說明，不用再印重試的次數
             explain_no_reply(cli, raw_get_state, ref_us)
             finish(1)
         finally:
@@ -54,8 +50,6 @@ def connect(port: str):
                 cli.disengage_motor()
             except Exception:  # noqa: BLE001
                 pass
-            if drops:
-                warn(f"過程中有 {drops} 次沒收到 Nano 的回應，工具自動重新要了一次。")
 
 
 def explain_no_reply(cli, raw_get_state, ref_us) -> None:
@@ -90,37 +84,46 @@ def explain_no_reply(cli, raw_get_state, ref_us) -> None:
     info("還是一樣就在 Discord 開 ticket，把整個畫面截圖給助教。")
 
 
-def move_accel(cli, target: float, a_max: float, v_max: float = 3.5, timeout_s: float = 5.0) -> float:
-    """用加速度指令把手臂移到 target（rad），峰值加速度 a_max（rad/s²）。
+def move_accel(cli, start: float, target: float, a_max: float, v_max: float = 3.5) -> None:
+    """用加速度指令（和策略同一條 CMD_SET_ACCEL）把手臂從 start 移到 target（rad），加速度 a_max（rad/s²）。
 
-    與策略相同的指令路徑（CMD_SET_ACCEL）。在主機端跑時間最佳的
-    加速→等速→減速曲線，最後交給位置模式停在目標上。回傳實際峰值加速度。
+    手臂要停著、在 start 上。照事先算好的時間表送指令：+a_max 加速 → 等速 v_max → −a_max 減速，
+    最後交給位置模式停在 target。
+
+    動的時候完全不讀 GET_STATE：讀取偶爾會等不到回應（要等 0.5 秒逾時），這段時間馬達會照著
+    加速指令一直衝。不讀就不會卡住，時間表也準。位置模式一定會停回目標，所以就算哪個指令沒收到，
+    手臂也只會多走幾度，不會暴衝。
     """
+    dist = abs(target - start)
+    if dist < 1e-3:
+        return
+    sign = 1.0 if target > start else -1.0
+    v_peak = min(v_max, math.sqrt(a_max * dist))      # 距離短就是三角形，不到 v_max
+    t_acc = v_peak / a_max
+    t_cruise = (dist - v_peak * v_peak / a_max) / v_peak
+    plan = [(0.0, sign * a_max), (t_acc, 0.0), (t_acc + t_cruise, -sign * a_max), (2 * t_acc + t_cruise, 0.0)]
     t0 = time.perf_counter()
-    while time.perf_counter() - t0 < timeout_s:
-        s = cli.get_state()
-        e = target - s.motor_pos_rad
-        if abs(e) < 0.01 and abs(s.motor_vel_rad_s) < 0.3:
-            break
-        v_des = math.copysign(min(v_max, math.sqrt(2.0 * 0.85 * a_max * abs(e))), e)
-        acc = max(-a_max, min(a_max, 60.0 * (v_des - s.motor_vel_rad_s)))
+    for t_cmd, acc in plan:
+        while time.perf_counter() - t0 < t_cmd:      # 忙等：比 sleep 準
+            pass
         cli.set_acceleration(acc)
-        time.sleep(0.004)
-    cli.set_acceleration(0.0)
+        cli.ser.flush()
     cli.set_target(target)          # 位置模式收尾，停在目標上
-    time.sleep(0.25)
-    return a_max
+    cli.ser.flush()
 
 
-def move_pos(cli, target: float, timeout_s: float = 6.0) -> None:
-    """位置模式移動（韌體內建約 98 rad/s² 的平滑曲線），等到到位。"""
+def move_pos(cli, target: float, timeout_s: float = 6.0) -> float:
+    """位置模式移動（韌體內建約 49 rad/s² 的平滑曲線），等到到位。回傳最後讀到的位置（rad）。"""
     cli.set_target(target)
     t0 = time.perf_counter()
+    pos = float("nan")
     while time.perf_counter() - t0 < timeout_s:
         s = cli.get_state()
-        if abs(target - s.motor_pos_rad) < 0.005 and abs(s.motor_vel_rad_s) < 0.05:
-            return
+        pos = s.motor_pos_rad
+        if abs(target - pos) < 0.005 and abs(s.motor_vel_rad_s) < 0.05:
+            break
         time.sleep(0.01)
+    return pos
 
 
 def deg(x: float) -> float:

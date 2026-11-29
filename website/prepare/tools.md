@@ -7,7 +7,7 @@ Nano 用 USB-C 線接上電腦、燒好對應的韌體，再執行工具，就�
 | `00_setup` | — | 環境、序列埠 | [第一次](install.md#setup) |
 | `01_check_serial` | TestSerial | 量 serial 來回延遲 | [上電測試](hardware.md#power-on) |
 | `02_check_encoder` | EncoderCheck | 磁場強度、對心、轉圈連續性，逐項 PASS/FAIL | [上電測試、每次開工](hardware.md#encoder) |
-| `03_check_motor` | LowLevelServer | 加速度逐級升到 150 rad/s²，檢查失步 | [上電測試](hardware.md#power-on) |
+| `03_check_motor` | LowLevelServer | 加速度分 3 級升到 150 rad/s²，檢查失步 | [上電測試](hardware.md#power-on) |
 | `04_check_direction` | LowLevelServer | 擺錘方向跟模擬一致，結果存進 Nano 的 EEPROM。助教已經在每台跑過 | [需要時（換零件、工具提示）](hardware.md#direction) |
 | `05_sysid` | LowLevelServer | 系統識別精靈 | [Step 0](../steps/step0-sysid.md) |
 | `06_train_teacher` | — | 三階段模擬訓練＋印出檢查點數字（會問每階段步數；延遲設定是專題任務用的） | [Step 1](../steps/step1-train.md) |
