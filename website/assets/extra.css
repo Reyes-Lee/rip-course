@@ -1099,3 +1099,178 @@ body, .md-main {
   left: 2px; top: -12px;
   pointer-events: none;
 }
+
+/* ============================================================
+   首頁的公告按鈕與公告視窗（assets/notices.js）
+   ============================================================ */
+/* 右下角浮動的鈴鐺（只在首頁） */
+.rip-notice-fab {
+  position: fixed;
+  right: 1.4rem; bottom: 1.4rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.rip-notice-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.1rem; height: 3.1rem;
+  padding: 0;
+  color: #fff;
+  background: var(--rip-pink);
+  border: 2.5px solid var(--rip-ink-shadow);
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 var(--rip-ink-shadow);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.rip-notice-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--rip-ink-shadow); }
+.rip-notice-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--rip-ink-shadow); }
+.rip-notice-btn:focus-visible { outline: 3px solid var(--rip-cyan); outline-offset: 3px; }
+.rip-notice-btn svg { width: 1.45rem; height: 1.45rem; fill: currentColor; transform-origin: 50% 8%; }
+.rip-notice-btn.is-unread svg { animation: rip-bell 3.2s ease-in-out infinite; }
+@keyframes rip-bell {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(16deg); } 79% { transform: rotate(-13deg); }
+  84% { transform: rotate(9deg); } 89% { transform: rotate(-5deg); } 94% { transform: rotate(2deg); }
+}
+/* 未讀徽章：黃底墨字，外面一圈慢慢擴散的光環 */
+.rip-notice-btn__count {
+  display: none;
+  position: absolute;
+  top: -.45em; right: -.5em;
+  min-width: 1.7em; height: 1.7em;
+  padding: 0 .35em;
+  border-radius: 999px;
+  font: 400 .8rem/1.55em "Anton", sans-serif;
+  text-align: center;
+  color: #1a1430;
+  background: var(--rip-yellow);
+  border: 2px solid var(--rip-ink-shadow);
+}
+.rip-notice-btn.is-unread .rip-notice-btn__count { display: block; }
+.rip-notice-btn.is-unread .rip-notice-btn__count::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--rip-yellow);
+  animation: rip-ping 2s ease-out infinite;
+}
+@keyframes rip-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(2); opacity: 0; } }
+
+/* 有未讀時冒出來的標題提示（像對話泡泡，尾巴指向鈴鐺） */
+.rip-notice-fab__peek {
+  display: none;
+  position: relative;
+  max-width: min(17rem, calc(100vw - 7rem));
+  padding: .55em .95em;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #1a1430;
+  background: var(--rip-yellow);
+  border: 2px solid var(--rip-ink-shadow);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--rip-ink-shadow);
+  cursor: pointer;
+}
+.rip-notice-fab__peek::before {
+  content: "NEW";
+  margin-right: .5em;
+  padding: .05em .45em;
+  font: 400 .68rem/1.4 "Anton", sans-serif;
+  letter-spacing: .08em;
+  color: #fff;
+  background: var(--rip-pink);
+  border-radius: 4px;
+}
+.rip-notice-fab__peek::after {
+  content: "";
+  position: absolute;
+  right: -9px; top: 50%;
+  width: 12px; height: 12px;
+  margin-top: -6px;
+  background: var(--rip-yellow);
+  border: solid var(--rip-ink-shadow);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.rip-notice-fab.is-unread .rip-notice-fab__peek:not(:empty) { display: block; animation: rip-peek .5s cubic-bezier(.2, .9, .3, 1.3) .8s both; }
+@keyframes rip-peek { from { transform: translateX(12px) scale(.9); opacity: 0; } }
+
+.rip-notices {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(82vh, 42rem);
+  padding: 0;
+  border: 3px solid var(--rip-border-strong);
+  border-radius: 22px;
+  background: var(--rip-surface);
+  color: var(--md-default-fg-color);
+  box-shadow: 8px 8px 0 var(--rip-pink);
+  overflow: hidden;
+}
+.rip-notices[open] { animation: rip-pop .22s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes rip-pop { from { transform: translateY(14px) scale(.96); opacity: 0; } }
+.rip-notices::backdrop { background: rgba(10, 6, 24, .55); backdrop-filter: blur(3px); }
+.md-typeset .rip-notices__box { max-height: min(82vh, 42rem); overflow: auto; padding: 1.3rem 1.5rem 1.5rem; }
+.rip-notices__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+.md-typeset .rip-notices__head h2 {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: .06em;
+  color: var(--rip-yellow);
+  -webkit-text-stroke: 1.5px var(--rip-ink-shadow);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--rip-pink);
+}
+.rip-notices__close {
+  width: 2.1rem; height: 2.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--rip-ink-shadow);
+  background: var(--rip-surface-2);
+  color: var(--md-default-fg-color);
+  font-size: 1.2rem; line-height: 1;
+  box-shadow: 2px 2px 0 var(--rip-ink-shadow);
+  cursor: pointer;
+}
+.rip-notices__close:hover { background: var(--rip-pink); color: #fff; }
+.rip-notices__close:focus-visible { outline: 3px solid var(--rip-cyan); outline-offset: 2px; }
+.rip-notices .headerlink { display: none; }   /* 公告裡的標題不需要永久連結的 # */
+.rip-notice + .rip-notice { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 2px dashed var(--rip-border); }
+.md-typeset .rip-notice__meta { display: flex; gap: .5rem; align-items: center; margin: 0 0 .4rem; }
+.rip-notice__meta time, .rip-notice__tag {
+  font-family: var(--rip-round);
+  font-size: .64rem;
+  letter-spacing: .08em;
+  padding: .15em .7em;
+  border-radius: 999px;
+  border: 2px solid var(--rip-ink-shadow);
+}
+.rip-notice__meta time { background: var(--rip-yellow); color: #1a1430; }
+.rip-notice__tag { background: var(--rip-surface-2); }
+.rip-notice.is-new .rip-notice__meta::after {
+  content: "NEW";
+  font-family: "Anton", sans-serif;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  color: #fff;
+  background: var(--rip-pink);
+  padding: .05em .6em;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+}
+.md-typeset .rip-notice h3 { margin: .2rem 0 .5rem; font-size: 1.05rem; font-weight: 900; line-height: 1.4; }
+.md-typeset .rip-notice p, .md-typeset .rip-notice li { font-size: .78rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rip-notice-btn.is-unread svg, .rip-notice-btn__count::after, .rip-notices[open], .rip-notice-fab__peek { animation: none !important; }
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .rip-notices__box { padding: 1.1rem 1.1rem 1.3rem; }
+  .rip-notice-fab { right: 1rem; bottom: 1rem; }
+}

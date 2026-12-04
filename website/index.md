@@ -98,3 +98,27 @@ hide:
 ## 來源
 
 整套流程與程式來自作者 ferrolho 的開源專案 [rotary-inverted-pendulum](https://github.com/ferrolho/rotary-inverted-pendulum)（[文件網站](https://ferrolho.github.io/rotary-inverted-pendulum/)，MIT License）。課程只改了硬體相關的常數，並加上一組測試與流程工具。作者的 reward、domain randomization、超參數是本專題的 **baseline**：照著做就能跑完整個流程，你也可以在這個基礎上修改。
+
+<!-- 首頁右下角的公告鈴鐺；有未讀時旁邊會冒出最新一則的標題（assets/notices.js） -->
+<div class="rip-notice-fab"><span class="rip-notice-fab__peek" aria-hidden="true"></span><button class="rip-notice-btn" type="button" aria-haspopup="dialog" aria-controls="rip-notices" aria-label="公告"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19v1H3v-1l2-2v-6c0-3.1 2.03-5.83 5-6.71V4a2 2 0 0 1 4 0v.29c2.97.88 5 3.61 5 6.71v6l2 2m-7 2a2 2 0 0 1-4 0"/></svg><b class="rip-notice-btn__count"></b></button></div>
+
+<!-- 公告：每則一個 <article data-id>，新的放最上面。data-id 不要重複，改了 id 大家會再看到一次「未讀」。 -->
+<dialog class="rip-notices" id="rip-notices" aria-labelledby="rip-notices-title">
+<div class="rip-notices__box" markdown>
+
+<div class="rip-notices__head"><h2 id="rip-notices-title">公告</h2><button class="rip-notices__close" type="button" aria-label="關閉公告">×</button></div>
+
+<article class="rip-notice" data-id="2026-12-04-fix-rig" markdown>
+
+<p class="rip-notice__meta"><time datetime="2026-12-04">12 / 04</time><span class="rip-notice__tag">實機</span></p>
+
+<h3>實機操作時，機台一定要固定在桌上</h3>
+
+手臂快速甩動時，沒固定的底座會跟著晃。在會晃的機台上做 Step 2 實機微調，策略學到的是「會晃的機台」；**demo 當天機台是固定住的**，動態跟你訓練時不一樣，表現可能會有差。
+
+做 [Step 0](steps/step0-sysid.md)、[Step 2](steps/step2-finetune.md)、[Step 4](steps/step4-deploy.md) 這些馬達會動的步驟時，可以用膠帶等方式把底座固定好，不會明顯晃動就好。
+
+</article>
+
+</div>
+</dialog>
