@@ -991,3 +991,111 @@ body, .md-main {
   -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h20v2h-1v16h-6.2c-.6-3.4-.9-7.2-.8-11.2-.9 3.9-2.3 7.6-4 11.2H3V5H2zm3 2v14h3.7c1.4-3.6 2.4-7.4 2.9-11.4.1-.9.2-1.7.2-2.6zm8.9 0c0 .9.1 1.7.2 2.6.3 3.9.8 7.7 1.6 11.4H19V5z"/></svg>') center / contain no-repeat;
           mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h20v2h-1v16h-6.2c-.6-3.4-.9-7.2-.8-11.2-.9 3.9-2.3 7.6-4 11.2H3V5H2zm3 2v14h3.7c1.4-3.6 2.4-7.4 2.9-11.4.1-.9.2-1.7.2-2.6zm8.9 0c0 .9.1 1.7.2 2.6.3 3.9.8 7.7 1.6 11.4H19V5z"/></svg>') center / contain no-repeat;
 }
+
+/* ============================================================
+   12 月的聖誕裝飾：<html> 有 rip-xmas 才出現（overrides/main.html 依日期加上）。
+   跟全站一樣走波普貼紙風：粗墨線、平塗色塊、右下硬陰影，顏色用站上的粉紅／黃／青／萊姆。
+   ============================================================ */
+.rip-lights, .rip-xmas-sticker { display: none; }
+
+/* 燈串：assets/xmas.js 用 three.js 即時渲染在這個區塊裡（燈泡是會被風吹、被滑鼠撥動的單擺） */
+.rip-xmas .rip-hero { padding-top: 4.4rem; }
+.rip-xmas .rip-lights {
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 120px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.rip-xmas .rip-lights.is-ready { opacity: 1; }
+.rip-lights canvas { display: block; }
+
+/* 「HO HO HO!」爆炸貼紙，排在首頁的兩顆按鈕旁邊 */
+.rip-xmas .rip-xmas-sticker {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 5.2rem; height: 5.2rem;
+  margin: -1.2rem 0 -1.2rem .2rem;
+  padding: 0 0 .25rem .1rem;
+  background: url("xmas-burst.svg") center / contain no-repeat;
+  font-family: "Anton", sans-serif;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: #1a1430;
+  transform: rotate(-12deg);
+  user-select: none;
+}
+.rip-xmas-sticker b { font-weight: 400; font-size: .92rem; }
+.rip-xmas-sticker b + b { font-size: 1.12rem; }
+
+/* 聖誕帽：戴在大標題 SIM2REAL 的最後一個 L 上（帽子是 index.md 裡的內嵌 SVG），帽尾像單擺一樣來回晃 */
+.rip-hat { display: none; }
+.rip-hat-on { position: relative; }
+.rip-xmas .rip-hat {
+  display: block;
+  position: absolute;
+  width: .8em; max-width: none;     /* 主題對 svg 有 max-width: 100%，會被 L 的寬度壓扁 */
+  left: -.15em; top: -.2em;
+  transform: rotate(14deg);
+  filter: drop-shadow(.05em .05em 0 var(--rip-pink));
+  pointer-events: none;
+}
+.rip-hat__tip { animation: rip-hat-swing 2.4s ease-in-out infinite alternate; }
+@keyframes rip-hat-swing { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+
+/* 頁首 logo 也戴一頂（靜態檔，同一個造型） */
+.rip-xmas .md-header__button.md-logo { position: relative; overflow: visible; }
+.rip-xmas .md-header__button.md-logo::after {
+  content: "";
+  position: absolute;
+  left: 7px; top: -7px;
+  width: 30px; height: 29px;
+  background: url("xmas-hat.svg") center / contain no-repeat;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+
+/* 跑馬燈的分隔符號：★ 換成雪花（用 mask，顏色跟著主題、放大也清楚） */
+.rip-xmas .rip-marquee__track span::after {
+  content: "";
+  display: inline-block;
+  width: .95em; height: .95em;
+  vertical-align: -.1em;
+  background: var(--rip-pink);
+  -webkit-mask: url("xmas-flake.svg") center / contain no-repeat;
+  mask: url("xmas-flake.svg") center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rip-hat__tip { animation: none; }
+}
+@media screen and (max-width: 44.9375em) {
+  .rip-xmas .rip-hero { padding-top: 4rem; }
+  /* 窄螢幕放不下同一行：自成一行靠右，不壓到按鈕 */
+  .rip-xmas .rip-xmas-sticker { display: flex; width: 4.6rem; height: 4.6rem; margin: .2rem .6rem -1rem auto; }
+}
+
+/* 3D 聖誕帽（assets/xmas.js）：載入成功後取代 SVG 版 */
+.rip-hat3d { display: none; }
+.rip-xmas .rip-hat-on.is-3d .rip-hat { display: none; }
+.rip-xmas .rip-hat-on.is-3d .rip-hat3d {
+  display: block;
+  position: absolute;
+  width: 1.55em; height: 1.55em;
+  left: -.38em; top: -.85em;
+  pointer-events: none;
+  filter: drop-shadow(.03em .05em .05em rgba(5, 4, 16, .45));
+}
+.rip-hat3d canvas { display: block; width: 100%; height: 100%; }
+.rip-xmas .md-header__button.md-logo.is-3d::after { display: none; }
+.rip-xmas .md-logo.is-3d .rip-hat3d {
+  display: block;
+  position: absolute;
+  width: 40px; height: 40px;
+  left: 2px; top: -12px;
+  pointer-events: none;
+}

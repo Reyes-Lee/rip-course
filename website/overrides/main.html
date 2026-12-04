@@ -1,5 +1,18 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    // 12 月在 <html> 加上 rip-xmas，extra.css 依此顯示聖誕裝飾（頁首 logo 的帽子、首頁的燈串）。
+    // 放在 <head> 才不會先閃一下沒有裝飾的畫面。網址加 ?xmas=1／?xmas=0 可以在其他月份預覽或關掉。
+    (function () {
+      var q = new URLSearchParams(location.search).get("xmas");
+      var on = q === "1" || (q !== "0" && new Date().getMonth() === 11);
+      document.documentElement.classList.toggle("rip-xmas", on);
+    })();
+  </script>
+{% endblock %}
+
 {% block announce %}
   <div class="rip-countdown" data-deadline="2026-12-16T23:59:59+08:00">
     <strong>期末專題開跑</strong>

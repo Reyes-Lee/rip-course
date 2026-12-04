@@ -104,6 +104,8 @@ extra_javascript:
   - path: assets/rig-viewer.js
     type: module
   - assets/countdown.js
+  - path: assets/xmas.js
+    type: module
   - assets/katex-init.js
   - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js
   - https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js
