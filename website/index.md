@@ -106,7 +106,7 @@ hide:
 <dialog class="rip-notices" id="rip-notices" aria-labelledby="rip-notices-title">
 <div class="rip-notices__box" markdown>
 
-<div class="rip-notices__head"><h2 id="rip-notices-title">公告</h2><button class="rip-notices__close" type="button" aria-label="關閉公告">×</button></div>
+<div class="rip-notices__head"><h2 id="rip-notices-title">NOTICE</h2><button class="rip-notices__close" type="button" aria-label="關閉公告">×</button></div>
 
 <article class="rip-notice" data-id="2026-12-04-fix-rig" markdown>
 
