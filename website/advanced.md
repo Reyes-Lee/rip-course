@@ -102,7 +102,7 @@ swingup/
 
 | 檔案 | 從哪裡拿 |
 | --- | --- |
-| `policy_weights_student.h` | `10_export_weights` 輸出的 `firmware/RLControl/policy_weights_student.h`。每次匯出都寫到這個位置、會蓋掉上一次的，所以**每匯出一次就先複製出來** |
+| `policy_weights_student.h` | `10_export_weights` 輸出的 `firmware/RLControl/policy_weights_student.h`。兩項用不同策略的話，交之前用 10 分別匯出兩個模型，各複製到 `ladder/`、`swingup/`；檔案被蓋掉也沒關係，再跑一次 10 選那個模型就能重新匯出 |
 | `teacher.zip` | 蒸餾前的模型，也就是 `09_distill` 用來蒸餾的那個檔：09 選的那一段微調裡的 `best_model.zip`（預設；當時選了 `last.zip` 就交它），例如 `policy/runs/ft2/best_model.zip`，改名成 `teacher.zip`。不是用 Stable-Baselines3 的話，改交 `teacher_act.py`（格式見[專題規則](rules.md#teacher)），並附上訓練這個模型的程式 |
 | `config.json` | 上面那個蒸餾前的模型所在的資料夾裡的 `config.json` |
 | `levels.txt` | 自己建的文字檔，只寫一行：延遲階梯要測的 5 階，用空白分開，例如 `0 20 35 40 45`。demo 當天可以改，不改就照這個測 |
