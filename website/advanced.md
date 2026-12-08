@@ -3,7 +3,7 @@
 <div class="rip-meta" markdown>
   <span class="rip-chip rip-chip--amber">:material-timer-sand: 專題任務</span>
   <span class="rip-chip">:material-chip: RLControl ＋ 延遲階梯</span>
-  <span class="rip-chip">:material-file-outline: 每項任務一份 policy_weights_student.h（同一支可以共用）</span>
+  <span class="rip-chip">:material-file-outline: 每項任務各交一份 policy_weights_student.h</span>
 </div>
 
 **[五個步驟](steps/index.md)是我們提供的 baseline。** 每一步的做法和工具都準備好了，照著跑完，你們就會有一支在 Nano 上、不加延遲時能甩上並平衡的策略。這是專題的起點，跑不出來或中途遇到問題，直接在 Discord 開 ticket 問助教。
@@ -42,7 +42,7 @@ demo 時助教用 `11_score_onboard` 的「延遲階梯」量，流程見 [Demo]
 | 階 | 共 14 階：+0、+10、+15、+20、+25、+30、+35、+37、+40、+42、+45、+47、+50、+55（沒有 +5；+35 以後分得比較細）。延遲加在原本約 16 ms 的上面 |
 | 每一階 | 重新甩上。從 engage（按 Enter 後 Nano 開始控制馬達）起，**30 秒內連續平衡滿 10 秒**就通過，進下一階。這 10 秒要在 30 秒內數完，所以最晚約第 20 秒就要接住 |
 | 平衡 | 擺錘離直立 15° 以內（\|θ\| ≤ 15°），而且擺錘角速度 \|θ̇\| ≤ 4 rad/s |
-| 選階 | 從上面的階裡**選剛好 5 階**，不一定要連續，例如 +0、+20、+35、+40、+45。demo 時告訴助教 |
+| 選階 | 從上面的階裡**選剛好 5 階**，不一定要連續，例如 +0、+20、+35、+40、+45。寫在 `levels.txt` 裡[繳交](#submit)，demo 當天可以改 |
 | 順序 | 選的 5 階由低到高測，某一階重試後還是沒過就停，後面的不測 |
 | 重試 | 每一階沒過可以重試 1 次，還是沒過就停 |
 | 策略 | 全程同一支，中間不能換權重 |
@@ -54,7 +54,7 @@ demo 時助教用 `11_score_onboard` 的「延遲階梯」量，流程見 [Demo]
 
 量策略**從擺錘靜止垂下，到甩上去、在直立處站穩，花了幾秒**。不加延遲，越快越好。
 
-另外繳交一支策略，可以和延遲階梯同一支，一樣要守住[兩條硬規定](rules.md#hard-rules)。助教燒進 Nano 後執行 `11_score_onboard`，選「甩上到平衡計時」。
+另外繳交一支策略（可以和延遲階梯同一支，但還是要另外交一份，見[繳交](#submit)），一樣要守住[兩條硬規定](rules.md#hard-rules)。助教燒進 Nano 後執行 `11_score_onboard`，選「甩上到平衡計時」。
 
 | | 規則 |
 | --- | --- |
@@ -93,6 +93,7 @@ ladder/
   policy_weights_student.h   # 延遲階梯的策略（Nano 上的網路）
   teacher.zip                # 蒸餾前的模型（你們用 RL 訓練的）
   config.json                # 和 teacher.zip 同一個 runs/ 資料夾裡的那份
+  levels.txt                 # 要測的 5 階
 swingup/
   policy_weights_student.h   # 甩上到平衡計時的策略
   teacher.zip
@@ -101,16 +102,17 @@ swingup/
 
 | 檔案 | 從哪裡拿 |
 | --- | --- |
-| `policy_weights_student.h` | `10_export_weights` 輸出的 `firmware/RLControl/policy_weights_student.h` |
+| `policy_weights_student.h` | `10_export_weights` 輸出的 `firmware/RLControl/policy_weights_student.h`。每次匯出都寫到這個位置、會蓋掉上一次的，所以**每匯出一次就先複製出來** |
 | `teacher.zip` | 蒸餾前的模型，也就是 `09_distill` 用來蒸餾的那個檔：09 選的那一段微調裡的 `best_model.zip`（預設；當時選了 `last.zip` 就交它），例如 `policy/runs/ft2/best_model.zip`，改名成 `teacher.zip`。不是用 Stable-Baselines3 的話，改交 `teacher_act.py`（格式見[專題規則](rules.md#teacher)），並附上訓練這個模型的程式 |
 | `config.json` | 上面那個蒸餾前的模型所在的資料夾裡的 `config.json` |
+| `levels.txt` | 自己建的文字檔，只寫一行：延遲階梯要測的 5 階，用空白分開，例如 `0 20 35 40 45`。demo 當天可以改，不改就照這個測 |
 
-`policy_weights_student.h` 是要燒進 Nano 的權重（[規定一](rules.md#hard-rules)）；`teacher.zip` 和 `config.json` 用來確認它是用 RL 訓練出來的（[規定二](rules.md#hard-rules)）。甩上策略和延遲階梯同一支的話，`swingup/` 只放一個文字檔 `SAME_AS_LADDER.txt`（內容寫「同 ladder」）。
+`policy_weights_student.h` 是要燒進 Nano 的權重（[規定一](rules.md#hard-rules)）；`teacher.zip` 和 `config.json` 用來確認它是用 RL 訓練出來的（[規定二](rules.md#hard-rules)）。`ladder/` 和 `swingup/` 都要放完整的檔案；兩項用同一支策略的話，就把同一份檔案在兩個資料夾各放一份。
 
 ## Demo（第 3 週） { #demo }
 
 1. 用自己的機台。助教先確認硬體照交付狀態。
-2. 助教把課程版 `RLControl.ino` 加上 `ladder/policy_weights_student.h` 燒進 Nano，`11_score_onboard` 選「延遲階梯」，輸入組員選的 5 階。每一階由組員把手臂轉回正中間、等擺錘靜止，助教按 Enter。
+2. 助教把課程版 `RLControl.ino` 加上 `ladder/policy_weights_student.h` 燒進 Nano，`11_score_onboard` 選「延遲階梯」，照 `levels.txt` 的 5 階測（當天要改就先告訴助教）。每一階由組員把手臂轉回正中間、等擺錘靜止，助教按 Enter。
 3. 換成 `swingup/policy_weights_student.h` 重新燒錄，`11_score_onboard` 選「甩上到平衡計時」，甩 3 次。
 4. 助教會請組員說明訓練過程，例如改了哪些地方、為什麼。
 
