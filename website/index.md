@@ -108,6 +108,16 @@ hide:
 
 <div class="rip-notices__head"><h2 id="rip-notices-title">NOTICE</h2><button class="rip-notices__close" type="button" aria-label="關閉公告">×</button></div>
 
+<article class="rip-notice" data-id="2026-12-12-finetune-recenter" markdown>
+
+<p class="rip-notice__meta"><time datetime="2026-12-12">12 / 12</time><span class="rip-notice__tag">實機</span></p>
+
+<h3>07 微調：每回合結束都要手動把手臂轉回正中間</h3>
+
+`07_finetune` 不會自動回正。手臂沒轉回膠帶記號，下一回合的「中間」就會偏掉，擺錘可能打到後方的接線，甚至把線扯斷。回正時從前面、走最短的路轉回來，不要繞到後面，細節見 [Step 2](steps/step2-finetune.md)。
+
+</article>
+
 <article class="rip-notice" data-id="2026-12-04-fix-rig" markdown>
 
 <p class="rip-notice__meta"><time datetime="2026-12-04">12 / 04</time><span class="rip-notice__tag">實機</span></p>
