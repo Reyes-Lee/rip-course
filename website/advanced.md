@@ -114,7 +114,6 @@ swingup/
 1. 用自己的機台。助教先確認硬體照交付狀態。
 2. 助教把課程版 `RLControl.ino` 加上 `ladder/policy_weights_student.h` 燒進 Nano，`11_score_onboard` 選「延遲階梯」，照 `levels.txt` 的 5 階測（當天要改就先告訴助教）。每一階由組員把手臂轉回正中間、等擺錘靜止，助教按 Enter。
 3. 換成 `swingup/policy_weights_student.h` 重新燒錄，`11_score_onboard` 選「甩上到平衡計時」，甩 3 次。
-4. 助教會請組員說明訓練過程，例如改了哪些地方、為什麼。
 
 **硬體出問題時**：遙測顯示是硬體的問題（擺錘角度讀值卡住、馬達失步、接線鬆脫），由助教判斷，那一次不算，排除後重測。策略自己倒下不算硬體問題。
 
