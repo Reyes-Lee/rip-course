@@ -86,18 +86,19 @@ demo 時助教用 `11_score_onboard` 的「延遲階梯」量，流程見 [Demo]
 
 ## 繳交 { #submit }
 
-demo 前繳交，繳交方式另外公告。demo 時用的就是繳交的檔案，當天不能換。只交下面這些：
+demo 前繳交，繳交方式另外公告。demo 時用的就是繳交的檔案，當天不能換。建一個 `groupNN` 資料夾（NN 是兩位數組號，例如第 3 組是 `group03`），只放下面這些，再把整個資料夾壓縮成 `groupNN.zip` 上傳：
 
 ```text
-ladder/
-  policy_weights_student.h   # 延遲階梯的策略（Nano 上的網路）
-  teacher.zip                # 蒸餾前的模型（你們用 RL 訓練的）
-  config.json                # 和 teacher.zip 同一個 runs/ 資料夾裡的那份
-  levels.txt                 # 要測的 5 階
-swingup/
-  policy_weights_student.h   # 甩上到平衡計時的策略
-  teacher.zip
-  config.json
+group03/
+  ladder/
+    policy_weights_student.h   # 延遲階梯的策略（Nano 上的網路）
+    teacher.zip                # 蒸餾前的模型（你們用 RL 訓練的）
+    config.json                # 和 teacher.zip 同一個 runs/ 資料夾裡的那份
+    levels.txt                 # 要測的 5 階
+  swingup/
+    policy_weights_student.h   # 甩上到平衡計時的策略
+    teacher.zip
+    config.json
 ```
 
 | 檔案 | 從哪裡拿 |
