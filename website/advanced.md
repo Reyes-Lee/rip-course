@@ -105,7 +105,7 @@ swingup/
 | `policy_weights_student.h` | `10_export_weights` 輸出的 `firmware/RLControl/policy_weights_student.h`。兩項用不同策略的話，交之前用 10 分別匯出兩個模型，各複製到 `ladder/`、`swingup/`；檔案被蓋掉也沒關係，再跑一次 10 選那個模型就能重新匯出 |
 | `teacher.zip` | 蒸餾前的模型，也就是 `09_distill` 用來蒸餾的那個檔：09 選的那一段微調裡的 `best_model.zip`（預設；當時選了 `last.zip` 就交它），例如 `policy/runs/ft2/best_model.zip`，改名成 `teacher.zip`。不是用 Stable-Baselines3 的話，改交 `teacher_act.py`（格式見[專題規則](rules.md#teacher)），並附上訓練這個模型的程式 |
 | `config.json` | 上面那個蒸餾前的模型所在的資料夾裡的 `config.json` |
-| `levels.txt` | 自己建的文字檔，只寫一行：延遲階梯要測的 5 階，用空白分開，例如 `0 20 35 40 45`。demo 當天可以改，不改就照這個測 |
+| `levels.txt` | 這個要自己新建（其他檔案都是工具產生的）。用任何文字編輯器新增 `levels.txt`，只寫一行：延遲階梯要測的 5 階，用空白分開，例如 `0 20 35 40 45`。demo 當天可以改，不改就照這個測 |
 
 `policy_weights_student.h` 是要燒進 Nano 的權重（[規定一](rules.md#hard-rules)）；`teacher.zip` 和 `config.json` 用來確認它是用 RL 訓練出來的（[規定二](rules.md#hard-rules)）。`ladder/` 和 `swingup/` 都要放完整的檔案；兩項用同一支策略的話，就把同一份檔案在兩個資料夾各放一份。
 
