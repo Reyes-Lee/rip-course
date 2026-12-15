@@ -1603,3 +1603,87 @@ body, .md-main {
 }
 /* 右上角的粉紅潑濺也染成警報紅 */
 .rip-alert .rip-hero::before { filter: hue-rotate(22deg) saturate(1.3); }
+
+/* ---------- 警報模式：大標題整個換風格 ----------
+   SIM2REAL：字裡面填滿會走的黃黑警戒斜紋、粗黑邊、紅色硬陰影，像一塊警告標誌；
+   每隔幾秒被切成幾條錯位的紅／青色塊（訊號干擾）。陰影用 drop-shadow，text-shadow 會蓋住 background-clip 的斜紋。
+   旋轉倒單擺：變成紅底白字、黑框的警示標籤，偶爾像日光燈一樣閃一下。 */
+.rip-alert .rip-hero__big {
+  position: relative;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: repeating-linear-gradient(-45deg, var(--rip-yellow) 0 .11em, #0b0918 .11em .22em);
+  background-size: .311em .311em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 3px #050410;
+  text-shadow: none;
+  filter: drop-shadow(7px 7px 0 #ff2a3d) drop-shadow(0 0 22px rgba(255, 42, 61, .55));
+  animation: rip-title-stripes .9s linear infinite, rip-title-jolt 3.2s steps(1) infinite;
+}
+@keyframes rip-title-stripes { to { background-position: .311em 0; } }
+@keyframes rip-title-jolt {
+  0%, 86%, 100% { transform: none; }
+  88% { transform: translateX(4px) skewX(-8deg); }
+  90% { transform: translateX(-6px) skewX(5deg); }
+  92% { transform: translateX(3px); }
+  94% { transform: none; }
+}
+/* 干擾用的兩份複製：平常看不到，跳動時才切成橫條出現 */
+.rip-alert .rip-hero__big::before, .rip-alert .rip-hero__big::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-text-stroke: 0;
+  background: none;
+  opacity: 0;
+}
+.rip-alert .rip-hero__big::before { -webkit-text-fill-color: #ff2a3d; color: #ff2a3d; animation: rip-slice-a 3.2s steps(1) infinite; }
+.rip-alert .rip-hero__big::after { -webkit-text-fill-color: #2de2e6; color: #2de2e6; animation: rip-slice-b 3.2s steps(1) infinite; }
+@keyframes rip-slice-a {
+  0%, 86%, 95%, 100% { opacity: 0; }
+  87% { opacity: 1; clip-path: inset(10% 0 62% 0); transform: translate(-14px, 0); }
+  89% { opacity: 1; clip-path: inset(55% 0 22% 0); transform: translate(12px, 0); }
+  91% { opacity: 1; clip-path: inset(30% 0 48% 0); transform: translate(-8px, 0); }
+  93% { opacity: 1; clip-path: inset(72% 0 6% 0); transform: translate(10px, 0); }
+}
+@keyframes rip-slice-b {
+  0%, 86%, 95%, 100% { opacity: 0; }
+  88% { opacity: .9; clip-path: inset(40% 0 38% 0); transform: translate(16px, 0); }
+  90% { opacity: .9; clip-path: inset(5% 0 80% 0); transform: translate(-12px, 0); }
+  92% { opacity: .9; clip-path: inset(62% 0 14% 0); transform: translate(7px, 0); }
+  94% { opacity: .9; clip-path: inset(20% 0 66% 0); transform: translate(-9px, 0); }
+}
+.rip-alert-hot .rip-hero__big, .rip-alert-hot .rip-hero__big::before, .rip-alert-hot .rip-hero__big::after { animation-duration: .9s, 1.6s; }
+.rip-alert-hot .rip-hero__big::before, .rip-alert-hot .rip-hero__big::after { animation-duration: 1.6s; }
+
+.rip-alert .rip-hero__zh {
+  display: inline-block;
+  margin-top: .35em;
+  padding: .06em .45em .1em;
+  color: #fff;
+  background: #ff2a3d;
+  border: 4px solid #050410;
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 #050410;
+  text-shadow: 3px 3px 0 #7a0012;
+  transform: rotate(-2deg);
+  animation: rip-zh-flicker 4.6s steps(1) infinite;
+}
+.rip-alert [data-md-color-scheme="default"] .rip-hero__zh { color: #fff; text-shadow: 3px 3px 0 #7a0012; }
+@keyframes rip-zh-flicker {
+  0%, 60%, 64%, 100% { background: #ff2a3d; }
+  61% { background: #6d0010; }
+  62% { background: #ff2a3d; }
+  63% { background: #6d0010; }
+}
+.rip-alert .rip-hero__tag { margin-top: 1.1rem; color: #ff4157; text-shadow: 0 0 10px rgba(255, 65, 87, .6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rip-alert .rip-hero__big, .rip-alert .rip-hero__zh { animation: none; }
+  .rip-alert .rip-hero__big::before, .rip-alert .rip-hero__big::after { display: none; }
+}
+@media screen and (max-width: 44.9844em) {
+  .rip-alert .rip-hero__big { -webkit-text-stroke-width: 2px; filter: drop-shadow(5px 5px 0 #ff2a3d) drop-shadow(0 0 16px rgba(255, 42, 61, .5)); }
+}
