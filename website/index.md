@@ -21,6 +21,13 @@ hide:
 
 <p class="rip-hero__lead">用強化學習在 MuJoCo 裡訓練一支策略，搬到真實機台上微調，最後縮小成 16 個神經元的小網路，燒進 Arduino Nano 獨立執行。</p>
 
+<!-- 截止前 24 小時才出現（html.rip-alert），數字由 assets/countdown.js 填 -->
+<div class="rip-doom" aria-hidden="true">
+<div class="rip-doom__head"><span class="rip-siren"></span><b>SUBMISSION CLOSES IN</b><span class="rip-doom__when">12 / 16 · 23:59</span></div>
+<div class="rip-doom__clock"><b data-u="H">--</b><i>:</i><b data-u="m">--</b><i>:</i><b data-u="s">--</b></div>
+<div class="rip-doom__bar"><span></span><em>最後 24 小時 · 剩 <b data-u="pct">--</b></em></div>
+</div>
+
 <div class="rip-hero__actions" markdown>
 [開始準備 :material-arrow-right:](prepare/index.md){ .md-button .md-button--primary }
 [看五個步驟](steps/index.md){ .md-button }
@@ -36,7 +43,10 @@ hide:
 
 </div>
 
-<div class="rip-marquee" aria-hidden="true"><div class="rip-marquee__track"><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span></div></div>
+<div class="rip-tapes" aria-hidden="true">
+<div class="rip-tape-back"><div class="rip-marquee__track"><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span></div></div>
+<div class="rip-marquee" aria-hidden="true"><div class="rip-marquee__track rip-marquee__track--normal"><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span></div><div class="rip-marquee__track rip-marquee__track--alarm"><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span></div></div>
+</div>
 
 <div class="rip-stats">
   <div class="rip-stat"><b>1.000</b><span>作者冠軍：300 秒內 balanced fraction</span></div>

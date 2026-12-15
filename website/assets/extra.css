@@ -1274,3 +1274,234 @@ body, .md-main {
   .md-typeset .rip-notices__box { padding: 1.1rem 1.1rem 1.3rem; }
   .rip-notice-fab { right: 1rem; bottom: 1rem; }
 }
+
+/* ============================================================
+   截止前 24 小時的警報模式：<html> 有 rip-alert 才出現（overrides/main.html 與 assets/countdown.js 依時間切換）。
+   公告列變成黑底警戒膠帶＋旋轉警示燈、首頁出現大倒數與交叉的封鎖膠帶、畫面四周緩慢閃紅光。
+   ============================================================ */
+.rip-countdown__clock i { font-style: normal; }
+.rip-siren, .rip-countdown__alarm, .rip-doom, .rip-tape-back, .rip-marquee__track--alarm { display: none; }
+.rip-alert .rip-marquee__track--normal { display: none; }
+
+/* 旋轉警示燈：紅色燈罩＋一道會轉的光束 */
+.rip-alert .rip-siren {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: 1.05em; height: 1.05em;
+  border-radius: 50% 50% 18% 18%;
+  background: radial-gradient(circle at 38% 32%, #ffd0d5 0 12%, #ff3b4f 45%, #a00018 100%);
+  box-shadow: 0 0 0 2px #050410, 0 0 .9em .15em rgba(255, 45, 70, .75);
+  animation: rip-siren-glow 1s ease-in-out infinite;
+}
+.rip-alert .rip-siren::after {
+  content: "";
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 4%, rgba(255, 70, 90, .55) 9%, transparent 20% 54%, rgba(255, 70, 90, .55) 59%, transparent 70%);
+  animation: rip-spin .9s linear infinite;
+  pointer-events: none;
+}
+@keyframes rip-siren-glow { 50% { box-shadow: 0 0 0 2px #050410, 0 0 .3em 0 rgba(255, 45, 70, .4); filter: brightness(.8); } }
+@keyframes rip-spin { to { transform: rotate(1turn); } }
+
+/* 公告列：黑底，上下兩條會走的黃黑斜紋，數字變紅色 LED */
+.rip-alert .md-banner {
+  position: relative;
+  background: #0b0918;
+  color: #fff;
+  padding: 6px 0;
+}
+.rip-alert .md-banner::before, .rip-alert .md-banner::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--rip-yellow) 0 8px, #0b0918 8px 16px);
+  background-size: 22.63px 100%;
+  animation: rip-hazard .8s linear infinite;
+}
+.rip-alert .md-banner::before { top: 0; }
+.rip-alert .md-banner::after { bottom: 0; animation-direction: reverse; }
+@keyframes rip-hazard { to { background-position: 22.63px 0; } }
+
+.rip-alert .rip-countdown__tag { display: none; }
+.rip-alert .rip-countdown__alarm {
+  display: inline-block;
+  background: var(--rip-red);
+  color: #fff;
+  letter-spacing: .12em;
+  box-shadow: 0 0 0 2px #050410, 0 0 14px rgba(255, 45, 70, .7);
+  animation: rip-alarm-chip 1s steps(1) infinite;
+}
+@keyframes rip-alarm-chip { 50% { background: #8f0016; box-shadow: 0 0 0 2px #050410; } }
+.rip-alert .rip-countdown__label { color: rgba(255, 255, 255, .72); }
+.rip-alert .rip-countdown.is-lastday .rip-countdown__days { display: none; }
+.rip-alert .rip-countdown__clock b {
+  color: #ff4157;
+  background: #1c0610;
+  box-shadow: inset 0 0 0 1px rgba(255, 65, 87, .55);
+  text-shadow: 0 0 6px rgba(255, 65, 87, .9), 0 0 14px rgba(255, 65, 87, .5);
+}
+.rip-alert .rip-countdown__clock i { font-size: 0; }
+.rip-alert .rip-countdown__clock i::before { content: ":"; font-size: .8rem; color: #ff4157; font-weight: 800; animation: rip-blink 1s steps(1) infinite; }
+.rip-alert .rip-countdown__clock i:last-child::before { content: none; }
+.rip-alert .md-banner .rip-countdown__link { color: var(--rip-yellow); }
+.rip-alert .md-banner .rip-countdown__link:hover { color: var(--rip-pink); }
+
+/* 畫面四周像警報燈一樣緩慢閃紅光（不擋點擊） */
+.rip-alert body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px rgba(255, 45, 70, .55), inset 0 0 160px rgba(255, 30, 60, .34);
+  animation: rip-alarm-edge 2.2s ease-in-out infinite;
+}
+@keyframes rip-alarm-edge { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+/* 首頁的大倒數：黑色儀表板、紅色 LED 數字、24 小時燒盡的進度條 */
+.rip-alert .rip-doom {
+  display: block;
+  position: relative;
+  max-width: 25rem;
+  margin: 1.3rem 0 .2rem;
+  padding: .75rem 1rem .85rem;
+  border-radius: 16px;
+  border: 3px solid #050410;
+  background:
+    radial-gradient(120% 140% at 50% 120%, rgba(255, 40, 70, .28), transparent 60%),
+    #0e0a1f;
+  box-shadow: 6px 6px 0 var(--rip-red), 0 0 40px rgba(255, 40, 70, .25);
+  color: #fff;
+  transform: rotate(-1.2deg);
+}
+.rip-doom__head {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-family: "Anton", sans-serif;
+  font-size: .78rem;
+  letter-spacing: .14em;
+}
+.rip-doom__head b { font-weight: 400; color: #fff; }
+.rip-doom__when { margin-left: auto; color: var(--rip-yellow); letter-spacing: .06em; }
+.rip-doom__clock {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin: .35rem 0 .55rem;
+  font-family: "Anton", sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.rip-doom__clock b {
+  flex: 1;
+  padding: .12em 0 .08em;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 3.7rem);
+  color: #ff4157;
+  background: linear-gradient(#1f0812 0 49%, #170510 51%);
+  box-shadow: inset 0 0 0 2px rgba(255, 65, 87, .35), inset 0 -4px 0 rgba(0, 0, 0, .35);
+  text-shadow: 0 0 10px rgba(255, 65, 87, .9), 0 0 26px rgba(255, 65, 87, .55);
+}
+.rip-doom__clock i {
+  font-style: normal;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  color: #ff4157;
+  text-shadow: 0 0 10px rgba(255, 65, 87, .9);
+  animation: rip-blink 1s steps(1) infinite;
+}
+.rip-doom__bar {
+  position: relative;
+  height: 1.25rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #241b3f;
+  box-shadow: inset 0 0 0 2px #050410;
+}
+.rip-doom__bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--left, 1) * 100%);
+  background: repeating-linear-gradient(-45deg, var(--rip-yellow) 0 9px, #ff4157 9px 18px);
+  background-size: 25.46px 100%;
+  border-right: 2px solid #050410;
+  animation: rip-hazard-bar 1s linear infinite;
+  transition: width 1s linear;
+}
+@keyframes rip-hazard-bar { to { background-position: 25.46px 0; } }
+.rip-doom__bar em {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  padding: .05em .75em;
+  border-radius: 999px;
+  background: #0e0a1f;
+  box-shadow: 0 0 0 2px #050410;
+  white-space: nowrap;
+  font-style: normal;
+  font-family: var(--rip-round);
+  font-size: .62rem;
+  line-height: 1.35;
+  letter-spacing: .08em;
+  color: #fff;
+}
+.rip-doom__bar em b { font-weight: 400; color: var(--rip-yellow); }
+
+/* 跑馬燈變成交叉的封鎖膠帶 */
+.rip-tapes { position: relative; }
+.rip-alert .rip-tapes { margin: 1.6rem 0 0; }
+.rip-alert .rip-tapes .rip-marquee {
+  z-index: 1;
+  margin-top: 0;
+  background: repeating-linear-gradient(-45deg, var(--rip-yellow) 0 22px, #ffc21a 22px 44px);
+  box-shadow: 0 6px 0 rgba(5, 4, 16, .55);
+}
+.rip-alert .rip-marquee__track--alarm { display: inline-flex; animation-duration: 18s; }
+.rip-alert .rip-marquee__track span::after {
+  content: "";
+  display: inline-block;
+  width: .8em; height: .8em;
+  margin-left: 1.6rem;
+  vertical-align: .02em;
+  background: #ff2a3d;
+  border: 2px solid #050410;
+  border-radius: 50%;
+  -webkit-mask: none; mask: none;
+}
+.rip-alert .rip-tape-back {
+  display: block;
+  position: absolute;
+  left: -1rem; right: -1rem; top: .2rem;
+  transform: rotate(2.2deg);
+  overflow: hidden;
+  white-space: nowrap;
+  background: #1a1430;
+  border-top: 3px solid var(--rip-yellow);
+  border-bottom: 3px solid var(--rip-yellow);
+}
+.rip-tape-back .rip-marquee__track {
+  color: var(--rip-yellow);
+  animation-direction: reverse;
+  animation-duration: 22s;
+  opacity: .9;
+}
+
+.rip-doom__head b, .rip-doom__when { white-space: nowrap; }
+@media screen and (max-width: 76.1875em) {
+  .rip-alert .rip-doom { max-width: none; }
+}
+@media screen and (max-width: 30em) {
+  .rip-doom__when { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rip-alert .rip-siren, .rip-alert .rip-siren::after, .rip-alert .md-banner::before, .rip-alert .md-banner::after,
+  .rip-alert .rip-countdown__alarm, .rip-alert .rip-countdown__clock i::before, .rip-doom__clock i, .rip-doom__bar span,
+  .rip-tape-back .rip-marquee__track { animation: none; }
+  .rip-alert body::after { animation: none; opacity: .5; }
+}

@@ -9,15 +9,23 @@
       var q = new URLSearchParams(location.search).get("xmas");
       var on = q === "1" || (q !== "0" && new Date().getMonth() === 11);
       document.documentElement.classList.toggle("rip-xmas", on);
+      // 截止前 24 小時的警報模式（assets/countdown.js 之後每秒更新）。先在這裡判斷，畫面才不會先閃一下一般版。
+      // 截止時間要跟下面公告列的 data-deadline 一致。
+      var a = new URLSearchParams(location.search).get("alert");
+      var left = Date.parse("2026-12-16T23:59:59+08:00") - Date.now();
+      var alarm = a === "1" ? left > 0 : a !== "0" && left > 0 && left <= 86400000;
+      document.documentElement.classList.toggle("rip-alert", alarm);
     })();
   </script>
 {% endblock %}
 
 {% block announce %}
   <div class="rip-countdown" data-deadline="2026-12-16T23:59:59+08:00">
-    <strong>期末專題開跑</strong>
+    <span class="rip-siren" aria-hidden="true"></span>
+    <strong class="rip-countdown__tag">期末專題開跑</strong>
+    <strong class="rip-countdown__alarm">今晚截止</strong>
     <span class="rip-countdown__label">截止：12/16（三）23:59</span>
-    <span class="rip-countdown__clock">還剩 <b data-u="d">--</b> 天 <b data-u="h">--</b> 時 <b data-u="m">--</b> 分 <b data-u="s">--</b> 秒</span>
+    <span class="rip-countdown__clock">還剩 <span class="rip-countdown__days"><b data-u="d">--</b> 天 </span><b data-u="h">--</b><i> 時 </i><b data-u="m">--</b><i> 分 </i><b data-u="s">--</b><i> 秒</i></span>
     <a class="rip-countdown__link" href="{{ base_url }}/rules/">專題規則 →</a>
   </div>
 {% endblock %}
