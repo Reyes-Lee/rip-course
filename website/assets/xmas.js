@@ -131,7 +131,7 @@ function mountLights(host) {
         swing.rotation.y = (k * 1.7) % (2 * Math.PI);   // 每顆轉一點，反光位置才不會一模一樣
         root.add(pivot);
         const slope = -4 * SAG * (1 - 2 * u) / (x1 - x0);
-        bulbs.push({ pivot, swing, glow, mat: bulbMats[k % 4], rest: Math.atan(slope) * 0.35, phi: 0, dphi: 0, psi: 0, dpsi: 0,
+        bulbs.push({ pivot, swing, glow, k, mat: bulbMats[k % 4], color: COLORS[k % 4], rest: Math.atan(slope) * 0.35, phi: 0, dphi: 0, psi: 0, dpsi: 0,
           seed: k * 12.9898, flick: 1 });
         k++;
       }
@@ -157,9 +157,22 @@ function mountLights(host) {
   hero.addEventListener("pointermove", onMove);
   hero.addEventListener("pointerleave", onLeave);
 
+  // 截止前的警報模式（<html class="rip-alert">）：燈泡全部變紅，奇偶兩組像平交道警示燈一樣交替閃
+  const ALARM = 0xff1a30;
+  let alarmWas = null;
   let visible = true, raf = 0, last = performance.now(), t = 0;
   function step(dt) {
     t += dt;
+    const cls = document.documentElement.classList;
+    const alarm = cls.contains("rip-alert");
+    const hz = cls.contains("rip-alert-max") ? 3.2 : cls.contains("rip-alert-hot") ? 2.2 : 1.4;
+    if (alarm !== alarmWas) {
+      alarmWas = alarm;
+      for (const b of bulbs) {
+        b.mat.emissive.setHex(alarm ? ALARM : b.color);
+        b.glow.material.color.setHex(alarm ? ALARM : b.color);
+      }
+    }
     for (const b of bulbs) {
       // 微風：幾個不同頻率的正弦疊起來，當成很小的外力
       const wind = 0.9 * Math.sin(t * 0.7 + b.seed) + 0.5 * Math.sin(t * 1.9 + b.seed * 0.37) + 0.35 * Math.sin(t * 0.31);
@@ -170,9 +183,13 @@ function mountLights(host) {
       b.swing.rotation.z = b.rest + b.phi;
       b.swing.rotation.x = b.psi;
       // 亮度：偶爾的細微閃動
-      const f = 1 + 0.05 * Math.sin(t * 9 + b.seed) * Math.sin(t * 2.3 + b.seed * 2);
-      b.glow.material.opacity = 0.95 * f;
-      if (b.mat.userData.shader) b.mat.userData.shader.uniforms.uGlow.value = 1;
+      let f = 1 + 0.05 * Math.sin(t * 9 + b.seed) * Math.sin(t * 2.3 + b.seed * 2);
+      if (alarm) {
+        const s = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI * hz + (b.k % 2 ? 0 : Math.PI));
+        f = 0.08 + 1.05 * s * s * s;
+      }
+      b.glow.material.opacity = Math.min(1, 0.95 * f);
+      if (b.mat.userData.shader) b.mat.userData.shader.uniforms.uGlow.value = alarm ? 0.25 + 0.95 * (f - 0.08) : 1;
     }
   }
   function frame(now) {

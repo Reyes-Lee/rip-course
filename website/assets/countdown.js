@@ -20,8 +20,14 @@
     if (isNaN(end)) return;
     var left = end - Date.now();
     var html = document.documentElement;
-    var alert = force === "1" ? left > 0 : force === "0" ? false : left > 0 && left <= ALERT_MS;
+    var on = force === "1" || force === "hot" || force === "max";
+    var alert = on ? left > 0 : force === "0" ? false : left > 0 && left <= ALERT_MS;
     html.classList.toggle("rip-alert", alert);
+    // 越接近越激烈：最後 1 小時 rip-alert-hot，最後 10 分鐘 rip-alert-max（?alert=hot／max 可以預覽）
+    var hot = alert && (force === "hot" || force === "max" || left <= 3600000);
+    var max = alert && (force === "max" || left <= 600000);
+    html.classList.toggle("rip-alert-hot", hot);
+    html.classList.toggle("rip-alert-max", max);
 
     var base = document.title.replace(TITLE_RE, "");
     if (left <= 0) {
@@ -44,6 +50,12 @@
     // 首頁的大倒數（.rip-doom）用總時數，進度條是 24 小時裡還剩多少
     document.querySelectorAll(".rip-doom").forEach(function (el) {
       put(el, "H", pad(hTotal)); put(el, "m", pad(m)); put(el, "s", pad(s));
+      // 秒數每跳一次就重播一次「彈一下」的動畫
+      var sec = el.querySelector("[data-u='s']");
+      if (sec && sec.dataset.last !== String(s)) {
+        sec.dataset.last = String(s);
+        sec.classList.remove("is-tick"); void sec.offsetWidth; sec.classList.add("is-tick");
+      }
       el.style.setProperty("--left", Math.max(0, Math.min(1, left / ALERT_MS)).toFixed(4));
       var pct = el.querySelector("[data-u='pct']");
       if (pct) pct.textContent = Math.max(1, Math.floor(Math.min(1, left / ALERT_MS) * 100)) + "%";

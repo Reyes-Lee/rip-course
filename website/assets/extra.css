@@ -1505,3 +1505,101 @@ body, .md-main {
   .rip-tape-back .rip-marquee__track { animation: none; }
   .rip-alert body::after { animation: none; opacity: .5; }
 }
+
+/* ---------- 警報模式・加強 ---------- */
+/* 全頁：從左上角掃過整個畫面的旋轉警示燈光束（不擋點擊） */
+.rip-alert body::before {
+  content: "";
+  position: fixed;
+  z-index: 6;
+  top: -110vmax; left: -110vmax;
+  width: 220vmax; height: 220vmax;
+  pointer-events: none;
+  background: conic-gradient(from 0deg,
+    transparent 0deg, rgba(255, 30, 60, .0) 2deg, rgba(255, 30, 60, .2) 9deg, rgba(255, 30, 60, .05) 16deg, transparent 24deg,
+    transparent 180deg, rgba(255, 30, 60, .2) 189deg, rgba(255, 30, 60, .05) 196deg, transparent 204deg);
+  animation: rip-spin 3.4s linear infinite;
+}
+/* 四周紅光加重，閃的節奏跟燈泡一致 */
+.rip-alert body::after {
+  box-shadow: inset 0 0 0 4px rgba(255, 45, 70, .7), inset 0 0 220px rgba(255, 20, 50, .45);
+  animation-duration: 1.4s;
+}
+.rip-alert-hot body::before { animation-duration: 2.2s; }
+.rip-alert-hot body::after { animation-duration: .9s; }
+.rip-alert-max body::before { animation-duration: 1.4s; }
+.rip-alert-max body::after { animation-duration: .6s; box-shadow: inset 0 0 0 6px rgba(255, 45, 70, .85), inset 0 0 300px rgba(255, 20, 50, .6); }
+
+/* 頁首下緣變成一條紅色警示線 */
+.rip-alert .md-header { box-shadow: 0 3px 0 #ff2a3d, 0 0 26px rgba(255, 42, 61, .55); animation: rip-header-red 1.4s ease-in-out infinite; }
+@keyframes rip-header-red { 50% { box-shadow: 0 3px 0 #7a0012, 0 0 0 rgba(255, 42, 61, 0); } }
+
+/* 首頁主視覺：會走的黃黑警戒框、紅色硬陰影 */
+.rip-alert .rip-hero {
+  border: 7px solid transparent;
+  background:
+    radial-gradient(900px 380px at 100% 0%, rgba(255, 30, 60, .26), transparent 60%) padding-box,
+    radial-gradient(700px 360px at 0% 100%, rgba(255, 30, 60, .12), transparent 60%) padding-box,
+    linear-gradient(var(--rip-surface), var(--rip-surface)) padding-box,
+    repeating-linear-gradient(-45deg, var(--rip-yellow) 0 14px, #0b0918 14px 28px) border-box;
+  background-size: auto, auto, auto, 39.6px 39.6px;
+  box-shadow: 10px 10px 0 #ff2a3d, 0 0 60px rgba(255, 42, 61, .35);
+  animation: rip-hero-hazard 1.2s linear infinite;
+}
+@keyframes rip-hero-hazard { to { background-position: 0 0, 0 0, 0 0, 39.6px 0; } }
+
+/* 大標題：偶爾紅／青錯位閃一下（訊號干擾） */
+.rip-alert .rip-hero__big { animation: rip-glitch 3.2s steps(1) infinite; }
+@keyframes rip-glitch {
+  0%, 86%, 100% { text-shadow: 6px 6px 0 #ff2a3d; transform: none; }
+  88% { text-shadow: -5px 0 0 #2de2e6, 7px 3px 0 #ff2a3d; transform: translateX(3px) skewX(-6deg); }
+  90% { text-shadow: 5px -2px 0 #2de2e6, -6px 4px 0 #ff2a3d; transform: translateX(-4px); }
+  92% { text-shadow: -3px 2px 0 #2de2e6, 9px 6px 0 #ff2a3d; transform: translateX(2px) skewX(4deg); }
+  94% { text-shadow: 6px 6px 0 #ff2a3d; transform: none; }
+}
+.rip-alert-hot .rip-hero__big { animation-duration: 1.6s; }
+
+/* 大倒數：掃描線、紅框閃爍、每跳一秒彈一下、每 6 秒抖一下 */
+.rip-alert .rip-doom {
+  max-width: 28rem;
+  border-color: #ff2a3d;
+  animation: rip-doom-frame 1.4s steps(1) infinite, rip-doom-shake 6s ease-in-out infinite;
+}
+.rip-alert .rip-doom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 2px, transparent 2px 4px);
+  mix-blend-mode: multiply;
+}
+@keyframes rip-doom-frame { 50% { border-color: #050410; } }
+@keyframes rip-doom-shake {
+  0%, 92%, 100% { transform: rotate(-1.2deg); }
+  93% { transform: rotate(-1.2deg) translate(-5px, 2px); }
+  94.5% { transform: rotate(-.4deg) translate(5px, -2px); }
+  96% { transform: rotate(-2deg) translate(-3px, 1px); }
+  97.5% { transform: rotate(-1deg) translate(2px, 0); }
+}
+.rip-alert-hot .rip-doom { animation-duration: .8s, 3s; }
+.rip-alert .rip-doom__clock b { font-size: clamp(2.9rem, 6.6vw, 4.2rem); }
+.rip-doom__clock b.is-tick { animation: rip-tick .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes rip-tick {
+  0% { transform: scale(1.14); color: #fff; text-shadow: 0 0 18px #ff4157, 0 0 40px #ff4157; }
+  100% { transform: scale(1); }
+}
+
+/* 公告鈴鐺也變紅色，持續搖 */
+.rip-alert .rip-notice-btn { background: #ff2a3d; box-shadow: 4px 4px 0 var(--rip-ink-shadow), 0 0 22px rgba(255, 42, 61, .7); }
+
+/* 封鎖膠帶跑快一點 */
+.rip-alert .rip-marquee__track--alarm { animation-duration: 12s; }
+.rip-alert .rip-tape-back .rip-marquee__track { animation-duration: 15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rip-alert body::before { display: none; }
+  .rip-alert .md-header, .rip-alert .rip-hero, .rip-alert .rip-hero__big, .rip-alert .rip-doom, .rip-doom__clock b.is-tick { animation: none; }
+}
+/* 右上角的粉紅潑濺也染成警報紅 */
+.rip-alert .rip-hero::before { filter: hue-rotate(22deg) saturate(1.3); }
