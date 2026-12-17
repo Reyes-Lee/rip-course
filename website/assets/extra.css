@@ -1687,3 +1687,223 @@ body, .md-main {
 @media screen and (max-width: 44.9844em) {
   .rip-alert .rip-hero__big { -webkit-text-stroke-width: 2px; filter: drop-shadow(5px 5px 0 #ff2a3d) drop-shadow(0 0 16px rgba(255, 42, 61, .5)); }
 }
+
+/* ============================================================
+   終場模式：截止之後 <html> 有 rip-final（overrides/main.html 與 assets/countdown.js 依時間切換，?final=0 可以關掉）。
+   概念是比賽結束的記分板：倒數定格在 00:00:00、亮著 FINAL，蓋上「收件結束」印章；
+   大標題變成金箔紀念牌，燈串換暖金色，第一次進首頁灑一陣彩帶。
+   ============================================================ */
+.rip-board, .rip-stamp, .rip-countdown__done, .rip-countdown__thanks, .rip-marquee__track--final { display: none; }
+.rip-final .rip-marquee__track--normal { display: none; }
+
+/* 公告列：深色底、上下細金線、穩定的綠燈 */
+.rip-final .md-banner {
+  background: linear-gradient(90deg, #0b0918, #1a1430 50%, #0b0918);
+  color: rgba(255, 255, 255, .86);
+  box-shadow: inset 0 2px 0 #d9a21b, inset 0 -2px 0 #d9a21b;
+}
+.rip-final .rip-countdown__tag, .rip-final .rip-countdown__label, .rip-final .rip-countdown__clock { display: none; }
+.rip-final .rip-siren {
+  display: inline-block;
+  width: .7em; height: .7em;
+  border-radius: 50%;
+  background: var(--rip-lime);
+  box-shadow: 0 0 0 2px #050410, 0 0 10px var(--rip-lime);
+}
+.rip-final .rip-countdown__done {
+  display: inline-block;
+  color: #1a1206;
+  background: linear-gradient(180deg, #ffe9a0, #e0a516);
+  letter-spacing: .08em;
+}
+.rip-final .rip-countdown__thanks { display: inline; }
+.rip-final .md-banner .rip-countdown__link { color: #ffd23f; }
+.rip-final .md-banner .rip-countdown__link:hover { color: #fff; }
+.rip-final .md-header { border-bottom-color: #d9a21b; }
+
+/* 主視覺：證書一樣的金色雙框 */
+.rip-final .rip-hero {
+  border-color: #d9a21b;
+  box-shadow: inset 0 0 0 6px var(--rip-surface), inset 0 0 0 8px rgba(217, 162, 27, .55), 8px 8px 0 #9a6a07;
+  background:
+    radial-gradient(900px 380px at 100% 0%, rgba(255, 194, 58, .2), transparent 60%),
+    radial-gradient(700px 360px at 0% 100%, rgba(255, 194, 58, .1), transparent 60%),
+    var(--rip-surface);
+}
+.rip-final .rip-hero::before, .rip-final .rip-hero::after { filter: grayscale(1) sepia(1) saturate(4) brightness(1.4); opacity: .2; }
+.rip-final .rip-hero__eyebrow { background: linear-gradient(180deg, #ffe9a0, #e0a516); color: #1a1206; }
+.rip-final .rip-hero__eyebrow::before { background: #1a1206; animation: none; }
+
+/* SIM2REAL：金箔字，一道光慢慢掃過去 */
+.rip-final .rip-hero__big {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(100deg, #9a6a07 0%, #e0a516 12%, #ffd23f 22%, #fff6d6 30%, #ffd23f 38%, #c48a0a 55%, #ffe27a 72%, #e0a516 86%, #9a6a07 100%);
+  background-size: 7em 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 2px #2a1c02;
+  text-shadow: none;
+  filter: drop-shadow(5px 5px 0 #5c3d00) drop-shadow(0 0 18px rgba(255, 196, 60, .35));
+  animation: rip-gold-shine 6s linear infinite;
+}
+@keyframes rip-gold-shine { to { background-position: 7em 0; } }
+/* 旋轉倒單擺：黑底金字的銘牌 */
+.rip-final .rip-hero__zh,
+.rip-final [data-md-color-scheme="default"] .rip-hero__zh {
+  display: inline-block;
+  margin-top: .35em;
+  padding: .08em .5em .12em;
+  color: #ffd23f;
+  background: linear-gradient(180deg, #1d1838, #0b0918);
+  border: 3px solid #d9a21b;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 3px #0b0918, inset 0 0 0 4px rgba(217, 162, 27, .5), 5px 5px 0 #5c3d00;
+  text-shadow: 0 2px 0 #5c3d00, 0 0 14px rgba(255, 210, 63, .35);
+  letter-spacing: .06em;
+}
+.rip-final .rip-hero__tag { margin-top: 1rem; color: #e0a516; }
+[data-md-color-scheme="default"] .rip-final .rip-hero__tag { color: #9a6a07; }
+
+/* 記分板：定格的琥珀色數字、亮著 FINAL */
+.rip-final .rip-board {
+  display: block;
+  position: relative;
+  max-width: 25rem;
+  margin: 1.4rem 0 .2rem;
+  padding: .75rem 1rem .8rem;
+  border-radius: 16px;
+  border: 3px solid #050410;
+  background:
+    radial-gradient(120% 140% at 50% 120%, rgba(255, 181, 46, .2), transparent 60%),
+    #0e0a1f;
+  box-shadow: 6px 6px 0 #c48a0a;
+  color: #fff;
+  transform: rotate(-1.2deg);
+}
+.rip-final .rip-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .25) 0 2px, transparent 2px 4px);
+  mix-blend-mode: multiply;
+}
+.rip-board__head {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-family: "Anton", sans-serif;
+  font-size: .78rem;
+  letter-spacing: .16em;
+}
+.rip-board__head b { font-weight: 400; }
+.rip-board__dot { width: .65em; height: .65em; border-radius: 50%; background: var(--rip-lime); box-shadow: 0 0 8px var(--rip-lime); }
+.rip-board__final {
+  padding: .05em .6em;
+  border-radius: 6px;
+  color: #1a1206;
+  background: linear-gradient(180deg, #ffe9a0, #e0a516);
+  box-shadow: 0 0 14px rgba(255, 196, 60, .6);
+  animation: rip-final-pulse 2.4s ease-in-out infinite;
+}
+@keyframes rip-final-pulse { 50% { box-shadow: 0 0 2px rgba(255, 196, 60, .2); filter: brightness(.8); } }
+.rip-board__clock {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin: .35rem 0 .5rem;
+  font-family: "Anton", sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.rip-board__clock b {
+  flex: 1;
+  padding: .12em 0 .08em;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 6vw, 3.7rem);
+  color: #ffb52e;
+  background: linear-gradient(#1f1608 0 49%, #171005 51%);
+  box-shadow: inset 0 0 0 2px rgba(255, 181, 46, .3), inset 0 -4px 0 rgba(0, 0, 0, .35);
+  text-shadow: 0 0 10px rgba(255, 181, 46, .85), 0 0 26px rgba(255, 181, 46, .45);
+}
+.rip-board__clock i { font-style: normal; font-size: clamp(2rem, 4.5vw, 2.8rem); color: #ffb52e; opacity: .75; }
+.rip-board__foot {
+  font-family: var(--rip-round);
+  font-size: .66rem;
+  letter-spacing: .08em;
+  color: rgba(255, 255, 255, .72);
+  text-align: center;
+}
+
+/* 收件結束的印章：斜蓋在記分板右上角，進頁面時「碰」一下蓋下去 */
+.rip-final .rip-stamp {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  right: -1.4rem; top: -1.6rem;
+  padding: .25em .7em .3em;
+  border: 4px solid #e8203a;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #0e0a1f, inset 0 0 0 4px #e8203a;
+  background: rgba(14, 10, 31, .55);
+  color: #ff3048;
+  text-align: center;
+  line-height: 1.05;
+  transform: rotate(14deg);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='90'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: rip-stamp-in .45s cubic-bezier(.2, 1.5, .45, 1) .5s both;
+}
+.rip-final [data-md-color-scheme="default"] .rip-stamp { background: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 4px #e8203a; color: #e8203a; }
+.rip-stamp b { display: block; font-family: "Noto Sans TC", sans-serif; font-weight: 900; font-size: 1.35rem; letter-spacing: .12em; }
+.rip-stamp small { display: block; margin-top: .15em; font-family: "Anton", sans-serif; font-size: .55rem; letter-spacing: .14em; }
+@keyframes rip-stamp-in {
+  0% { opacity: 0; transform: rotate(4deg) scale(2.6); }
+  70% { opacity: 1; transform: rotate(16deg) scale(.94); }
+  100% { opacity: 1; transform: rotate(14deg) scale(1); }
+}
+
+/* 跑馬燈：黑底金字的頒獎緞帶 */
+.rip-final .rip-tapes .rip-marquee {
+  background: linear-gradient(180deg, #1d1838, #0b0918);
+  border-color: #d9a21b;
+  box-shadow: 0 6px 0 rgba(5, 4, 16, .45);
+}
+.rip-final .rip-marquee__track--final { display: inline-flex; color: #ffd23f; animation-duration: 34s; }
+.rip-final .rip-marquee__track--final span::after { color: #e0a516; background: #e0a516; }
+
+/* 公告鈴鐺換金色 */
+.rip-final .rip-notice-btn { background: linear-gradient(180deg, #ffd23f, #c48a0a); color: #1a1206; }
+
+/* 彩帶 */
+.rip-confetti { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.rip-confetti i {
+  position: absolute;
+  top: -24px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: rip-confetti-fall 5s cubic-bezier(.25, .4, .6, 1) both;
+}
+@keyframes rip-confetti-fall {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 105vh) rotate(var(--rot)); }
+}
+
+@media screen and (max-width: 76.1875em) {
+  .rip-final .rip-board { max-width: none; }
+  .rip-final .rip-stamp { right: .6rem; }
+}
+@media screen and (max-width: 44.9844em) {
+  .rip-final .rip-hero__big { filter: drop-shadow(4px 4px 0 #5c3d00) drop-shadow(0 0 12px rgba(255, 196, 60, .3)); }
+  .rip-final .rip-stamp { top: -2.6rem; right: -.2rem; }
+  .rip-final .rip-board { margin-top: 2.8rem; }
+  .rip-stamp b { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rip-final .rip-hero__big, .rip-board__final, .rip-final .rip-stamp { animation: none; }
+}

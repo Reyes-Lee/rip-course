@@ -14,7 +14,11 @@
       var a = new URLSearchParams(location.search).get("alert");
       var left = Date.parse("2026-12-16T23:59:59+08:00") - Date.now();
       var alarm = a === "1" || a === "hot" || a === "max" ? left > 0 : a !== "0" && left > 0 && left <= 86400000;
-      document.documentElement.classList.toggle("rip-alert", alarm);
+      // 截止之後是「終場」模式（記分板定格、金色標題、收件結束印章）。?final=1／?final=0 可以預覽或關掉。
+      var f = new URLSearchParams(location.search).get("final");
+      var fin = f === "1" || (f !== "0" && left <= 0);
+      document.documentElement.classList.toggle("rip-alert", alarm && !fin);
+      document.documentElement.classList.toggle("rip-final", fin);
     })();
   </script>
 {% endblock %}
@@ -24,6 +28,8 @@
     <span class="rip-siren" aria-hidden="true"></span>
     <strong class="rip-countdown__tag">期末專題開跑</strong>
     <strong class="rip-countdown__alarm">今晚截止</strong>
+    <strong class="rip-countdown__done">收件結束</strong>
+    <span class="rip-countdown__thanks">12/16（三）23:59 已截止 · 各組辛苦了，GG！</span>
     <span class="rip-countdown__label">截止：12/16（三）23:59</span>
     <span class="rip-countdown__clock">還剩 <span class="rip-countdown__days"><b data-u="d">--</b> 天 </span><b data-u="h">--</b><i> 時 </i><b data-u="m">--</b><i> 分 </i><b data-u="s">--</b><i> 秒</i></span>
     <a class="rip-countdown__link" href="{{ base_url }}/rules/">專題規則 →</a>

@@ -1,10 +1,12 @@
 // 頂端公告列的期末專題倒數。截止時間寫在 overrides/main.html 的 data-deadline（台灣時間）。
 // 截止前 24 小時進入「警報模式」：<html> 加上 rip-alert，公告列變警戒膠帶、首頁出現大倒數、分頁標題跟著倒數。
-// 網址加 ?alert=1／?alert=0 可以強制打開或關掉（預覽用）。
+// 網址加 ?alert=1／?alert=0 可以強制打開或關掉（預覽用）。截止之後換成「終場」模式（rip-final）。
 (function () {
   var ALERT_MS = 24 * 3600 * 1000;
   var TITLE_RE = /^⏰ [0-9:]+ 截止 · /;
   var force = new URLSearchParams(location.search).get("alert");
+  // 截止之後是「終場」模式（html.rip-final）。?final=1／?final=0 可以預覽或關掉。
+  var forceFinal = new URLSearchParams(location.search).get("final");
 
   function pad(n) { return String(n).padStart(2, "0"); }
   function put(root, unit, value) {
@@ -21,8 +23,11 @@
     var left = end - Date.now();
     var html = document.documentElement;
     var on = force === "1" || force === "hot" || force === "max";
-    var alert = on ? left > 0 : force === "0" ? false : left > 0 && left <= ALERT_MS;
+    var fin = forceFinal === "1" || (forceFinal !== "0" && left <= 0);
+    var alert = !fin && (on ? left > 0 : force === "0" ? false : left > 0 && left <= ALERT_MS);
     html.classList.toggle("rip-alert", alert);
+    html.classList.toggle("rip-final", fin);
+    if (fin) confetti();
     // 越接近越激烈：最後 1 小時 rip-alert-hot，最後 10 分鐘 rip-alert-max（?alert=hot／max 可以預覽）
     var hot = alert && (force === "hot" || force === "max" || left <= 3600000);
     var max = alert && (force === "max" || left <= 600000);
@@ -63,6 +68,28 @@
 
     var title = alert ? "⏰ " + pad(hTotal) + ":" + pad(m) + ":" + pad(s) + " 截止 · " + base : base;
     if (document.title !== title) document.title = title;
+  }
+
+  // 終場模式第一次打開首頁時，灑一陣金色彩帶（每個分頁工作階段一次，偏好減少動態就不灑）
+  function confetti() {
+    if (!document.querySelector(".rip-hero") || document.querySelector(".rip-confetti")) return;
+    try { if (sessionStorage.getItem("rip-final-confetti")) return; sessionStorage.setItem("rip-final-confetti", "1"); } catch (e) {}
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var colors = ["#ffd23f", "#ffe9a0", "#e0a516", "#fff6d6", "#c48a0a", "#ff2e88", "#2de2e6"];
+    var box = document.createElement("div");
+    box.className = "rip-confetti";
+    box.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 90; i++) {
+      var c = document.createElement("i");
+      var w = 6 + Math.random() * 6;
+      c.style.cssText = "left:" + (Math.random() * 100).toFixed(1) + "%;width:" + w.toFixed(1) + "px;height:" + (w * (1.4 + Math.random())).toFixed(1) +
+        "px;background:" + colors[i % 5 === 0 ? 5 + (i % 2) : Math.floor(Math.random() * 5)] +
+        ";animation-duration:" + (3.6 + Math.random() * 3).toFixed(2) + "s;animation-delay:" + (Math.random() * 1.6).toFixed(2) +
+        "s;--dx:" + ((Math.random() - .5) * 220).toFixed(0) + "px;--rot:" + ((Math.random() - .5) * 1440).toFixed(0) + "deg";
+      box.appendChild(c);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 9000);
   }
 
   tick();

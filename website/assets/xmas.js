@@ -159,18 +159,22 @@ function mountLights(host) {
 
   // 截止前的警報模式（<html class="rip-alert">）：燈泡全部變紅，奇偶兩組像平交道警示燈一樣交替閃
   const ALARM = 0xff1a30;
-  let alarmWas = null;
+  // 截止後的終場模式（rip-final）：全部換成暖金色，像頒獎台的燈一樣慢慢輪流亮
+  const GOLD = 0xffb52e;
+  let alarmWas = null, finalWas = null;
   let visible = true, raf = 0, last = performance.now(), t = 0;
   function step(dt) {
     t += dt;
     const cls = document.documentElement.classList;
     const alarm = cls.contains("rip-alert");
     const hz = cls.contains("rip-alert-max") ? 3.2 : cls.contains("rip-alert-hot") ? 2.2 : 1.4;
-    if (alarm !== alarmWas) {
-      alarmWas = alarm;
+    const fin = !alarm && cls.contains("rip-final");
+    if (alarm !== alarmWas || fin !== finalWas) {
+      alarmWas = alarm; finalWas = fin;
       for (const b of bulbs) {
-        b.mat.emissive.setHex(alarm ? ALARM : b.color);
-        b.glow.material.color.setHex(alarm ? ALARM : b.color);
+        const c = alarm ? ALARM : fin ? GOLD : b.color;
+        b.mat.emissive.setHex(c);
+        b.glow.material.color.setHex(c);
       }
     }
     for (const b of bulbs) {
@@ -187,9 +191,12 @@ function mountLights(host) {
       if (alarm) {
         const s = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI * hz + (b.k % 2 ? 0 : Math.PI));
         f = 0.08 + 1.05 * s * s * s;
+      } else if (fin) {
+        const s = 0.5 + 0.5 * Math.sin(t * 1.3 - b.k * 0.55);
+        f = 0.7 + 0.45 * s * s;
       }
       b.glow.material.opacity = Math.min(1, 0.95 * f);
-      if (b.mat.userData.shader) b.mat.userData.shader.uniforms.uGlow.value = alarm ? 0.25 + 0.95 * (f - 0.08) : 1;
+      if (b.mat.userData.shader) b.mat.userData.shader.uniforms.uGlow.value = alarm ? 0.25 + 0.95 * (f - 0.08) : fin ? 0.75 + 0.7 * (f - 0.7) : 1;
     }
   }
   function frame(now) {

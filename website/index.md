@@ -28,6 +28,14 @@ hide:
 <div class="rip-doom__bar"><span></span><em>最後 24 小時 · 剩 <b data-u="pct">--</b></em></div>
 </div>
 
+<!-- 截止後才出現（html.rip-final）：記分板定格在 00:00:00 -->
+<div class="rip-board" aria-hidden="true">
+<div class="rip-board__head"><span class="rip-board__dot"></span><b>SUBMISSIONS</b><span class="rip-board__final">FINAL</span></div>
+<div class="rip-board__clock"><b>00</b><i>:</i><b>00</b><i>:</i><b>00</b></div>
+<div class="rip-board__foot">12 / 16 · 23:59 收件結束 · 各組辛苦了</div>
+<span class="rip-stamp"><b>收件結束</b><small>CLOSED · 2026.12.16</small></span>
+</div>
+
 <div class="rip-hero__actions" markdown>
 [開始準備 :material-arrow-right:](prepare/index.md){ .md-button .md-button--primary }
 [看五個步驟](steps/index.md){ .md-button }
@@ -45,7 +53,7 @@ hide:
 
 <div class="rip-tapes" aria-hidden="true">
 <div class="rip-tape-back"><div class="rip-marquee__track"><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span></div></div>
-<div class="rip-marquee" aria-hidden="true"><div class="rip-marquee__track rip-marquee__track--normal"><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span></div><div class="rip-marquee__track rip-marquee__track--alarm"><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span></div></div>
+<div class="rip-marquee" aria-hidden="true"><div class="rip-marquee__track rip-marquee__track--normal"><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span><span>SYSTEM ID</span><span>TRAIN IN SIM</span><span>FINE-TUNE ON THE RIG</span><span>DISTILL TO 16 NEURONS</span><span>FLASH THE NANO</span><span>BALANCE 300 S</span></div><div class="rip-marquee__track rip-marquee__track--alarm"><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span><span>DEADLINE TONIGHT 23:59</span><span>今晚 23:59 截止</span><span>UPLOAD groupNN.zip</span><span>FINAL CALL</span></div><div class="rip-marquee__track rip-marquee__track--final"><span>SUBMISSIONS CLOSED</span><span>收件結束</span><span>GG · WELL PLAYED</span><span>各組辛苦了</span><span>SUBMISSIONS CLOSED</span><span>收件結束</span><span>GG · WELL PLAYED</span><span>各組辛苦了</span><span>SUBMISSIONS CLOSED</span><span>收件結束</span><span>GG · WELL PLAYED</span><span>各組辛苦了</span></div></div>
 </div>
 
 <div class="rip-stats">
